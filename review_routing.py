@@ -255,7 +255,7 @@ def get_done_timestamps():
     return set(str(r["Timestamp"]) for r in rows)
 
 def classify_new(limit=5):
-    """Classify the oldest reviews that are not yet in 'All routed' (calls the Gemini API)."""
+   
     done = get_done_timestamps()
     todo = raw_df[~raw_df["Timestamp"].astype(str).isin(done)].copy()
     todo["when"] = pd.to_datetime(todo["Timestamp"], format=TS_FORMAT)
@@ -316,7 +316,7 @@ def write_plan(planned):
 
 #release waiting reviews, and the one-click function
 def release_waiting():
-    """When a category reaches the threshold, move its earlier waiting reviews to the team tab."""
+    
     values = all_tab.get_all_values()
     header, rows = values[0], values[1:]
     ix = {name: i for i, name in enumerate(header)}
@@ -352,7 +352,7 @@ def release_waiting():
     print("Released", len(updates), "waiting reviews")
 
 def run_pipeline(limit=10):
-    """One click: classify new reviews, apply the rule, write to the sheets, release waiting reviews."""
+   
     batch = classify_new(limit=limit)
     if len(batch) == 0:
         print("No new reviews to process")
@@ -362,4 +362,4 @@ def run_pipeline(limit=10):
     release_waiting()
     print(planned[["Timestamp", "category", "Status"]])
 #run it
-run_pipeline(limit=20)   # safe to re-run: reviews already in "All routed" are skipped
+run_pipeline(limit=20)   
