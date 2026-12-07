@@ -19,7 +19,7 @@ What the misses showed:
 2. Two all-praise reviews were labeled inconsistently with my own taxonomy.
 3. Sentiment disagreements were all reviews containing both praise and a complaint, where "mixed" versus "negative" is a judgment call.
 
-Despite the wonder somethings can you wander. Here are the limitations:
+Despite the wonder somethings can make you wander. Here are the limitations:
 
 1. Small dataset (about 50 labeled reviews), all labeled by one person. Treat the percentages as a first look.
 2. Three positive-only reviews were never labeled, so the Positive feedback category is untested.
